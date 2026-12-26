@@ -31,7 +31,7 @@ This is a confounding problem: a third factor, my work schedule, was tied to bot
 
 | Source | What it adds |
 |---|---|
-| Apple Health export (one iPhone) | 90,114 step samples, combined into 426 daily totals |
+| Apple Health export (one iPhone) | 90,114 step samples from my full phone history. The 19,468 in the 14-month study window became 426 daily totals |
 | Open-Meteo Historical Weather API | Daily high, daylight and precipitation |
 | Work schedule and academic calendars | Work days, school terms and breaks |
 
@@ -85,4 +85,4 @@ Run the tests with `python -m pytest`.
 
 Created by Nick Weger for CMP SCI 3411, Introduction to Data Visualization, at the University of Missouri–St. Louis (Fall 2026).
 
-**AI assistance:** Claude (Anthropic) helped with the pipeline code, chart drafts, tests and written text, including this README. I checked every result.
+**AI assistance:** Claude (Anthropic) helped with the pipeline code, chart drafts, tests and written text, including this README. I checked the results against my data.
