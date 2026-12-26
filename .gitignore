@@ -1,0 +1,23 @@
+# Secrets and logins: never commit these
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+
+# Private data: never commit these
+data/raw/
+data/private/
+apple_health_export/
+export*.xml
+export*.zip
+*.gpx
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# System
+.DS_Store
