@@ -1,0 +1,63 @@
+{
+  "note": "MADE-UP settings for the sample data. Copy to personal.json (ignored by Git) for real use.",
+  "timezone": "America/Chicago",
+  "study_start": "2025-01-01",
+  "study_end": "2025-12-31",
+  "work_schedule": [
+    {
+      "start": "2025-06-01",
+      "end": "2025-08-31",
+      "shifts": {
+        "Monday": [9, 17],
+        "Tuesday": [9, 17],
+        "Wednesday": [9, 17],
+        "Thursday": [9, 17]
+      }
+    },
+    {
+      "start": "2025-09-01",
+      "end": "2025-10-31",
+      "shifts": {
+        "Saturday": [10, 18],
+        "Sunday": [10, 18]
+      }
+    }
+  ],
+  "uncertain_shifts": {
+    "start": "2025-09-01",
+    "end": "2025-10-31",
+    "weekday": "Friday"
+  },
+  "calendar": {
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "terms": [
+      {"name": "Spring 2025", "school": "Example University", "credits": 15, "start": "2025-01-13", "end": "2025-05-16"},
+      {"name": "Fall 2025", "school": "Example University", "credits": 15, "start": "2025-09-02", "end": "2025-12-12"}
+    ],
+    "between_terms": [
+      {"name": "Winter break", "start": "2025-01-01", "end": "2025-01-12"},
+      {"name": "Summer break", "start": "2025-05-17", "end": "2025-09-01"},
+      {"name": "Winter break", "start": "2025-12-13", "end": "2025-12-31"}
+    ],
+    "finals": [
+      {"start": "2025-05-12", "end": "2025-05-16"},
+      {"start": "2025-12-08", "end": "2025-12-12"}
+    ],
+    "breaks": [
+      {"name": "Spring break", "start": "2025-03-15", "end": "2025-03-23"},
+      {"name": "Thanksgiving", "start": "2025-11-26", "end": "2025-11-30"}
+    ],
+    "holidays": ["2025-01-20", "2025-11-11"],
+    "class_days": {"term": "Fall 2025", "weekdays": ["Monday", "Wednesday"]}
+  },
+  "locations": [
+    {"city": "Chicago, IL", "lat": 41.88, "lon": -87.63, "from": "2025-01-01"}
+  ],
+  "periods": [
+    {"name": "Before job", "start": "2025-03-01", "end": "2025-05-31"},
+    {"name": "Job + summer", "start": "2025-06-01", "end": "2025-08-31"},
+    {"name": "Job + fall classes", "start": "2025-09-01", "end": "2025-10-31"},
+    {"name": "After job", "start": "2025-11-01", "end": "2025-12-31"}
+  ]
+}

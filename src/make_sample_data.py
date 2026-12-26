@@ -1,35 +1,51 @@
-"""Create a small, MADE-UP daily step dataset.
+"""Create a MADE-UP Apple Health export so anyone can run the pipeline.
 
-The numbers are random. They are not real health data and will not
-reproduce the results in the README.
+Usage: python src/make_sample_data.py
+
+Writes data/sample/export.xml. The numbers are random: they are not real health
+data and will not reproduce the results in the README.
 """
-
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-OUTPUT = Path(__file__).resolve().parents[1] / "data" / "sample" / "daily_steps_sample.csv"
+from add_schedule import shift_table
+from settings import load_config
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "data" / "sample" / "export.xml"
+RECORD = (
+    ' <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Sample iPhone"'
+    ' device="name:iPhone, hardware:iPhone0,0, software:1.0" unit="count"'
+    ' creationDate="{end}" startDate="{start}" endDate="{end}" value="{steps}"/>'
+)
 
 
-def make_sample(days: int = 60, seed: int = 42) -> pd.DataFrame:
-    """Return one row of random data per day."""
+def main(seed=42):
+    cfg = load_config(ROOT / "config" / "example.json")
     rng = np.random.default_rng(seed)
-    is_work_day = rng.random(days) < 0.4
-    steps = rng.normal(6000, 1500, days) + is_work_day * 2000
+    dates = pd.Series(pd.date_range(cfg["study_start"], cfg["study_end"], freq="D"))
+    work_day = shift_table(dates, cfg["work_schedule"])["shift_start"].notna()
 
-    return pd.DataFrame(
-        {
-            "date": pd.date_range("2025-01-01", periods=days, freq="D"),
-            "steps": steps.clip(min=0).round().astype(int),
-            "is_work_day": is_work_day,
-            "temp_high_f": rng.normal(65, 18, days).round(1),
-        }
-    )
+    records = []
+    for date, works in zip(dates, work_day):
+        total = max(300, rng.normal(7200 if works else 4400, 1700))
+        shares = rng.dirichlet(np.ones(12))
+        # One sample starts at 11:55 pm, so it crosses midnight.
+        minutes = np.append(rng.integers(8 * 60, 22 * 60, 11), 23 * 60 + 55)
+        for minute, share in zip(np.sort(minutes), shares):
+            start = (date + pd.Timedelta(minutes=int(minute))).tz_localize(cfg["timezone"])
+            end = start + pd.Timedelta(minutes=10)
+            records.append(RECORD.format(start=f"{start:%Y-%m-%d %H:%M:%S %z}",
+                                         end=f"{end:%Y-%m-%d %H:%M:%S %z}",
+                                         steps=round(total * share)))
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<HealthData>\n'
+                      + "\n".join(records) + "\n</HealthData>\n", encoding="utf-8")
+    print(f"wrote {len(records):,} made-up step samples to {OUTPUT}")
 
 
 if __name__ == "__main__":
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    sample = make_sample()
-    sample.to_csv(OUTPUT, index=False)
-    print(f"Wrote {len(sample)} made-up days to {OUTPUT}")
+    main()

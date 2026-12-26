@@ -35,7 +35,7 @@ This is a confounding problem: a third factor, my work schedule, was tied to bot
 | Open-Meteo Historical Weather API | Daily high, daylight and precipitation |
 | Work schedule and academic calendars | Work days, school terms and breaks |
 
-The raw export, work schedule and daily table are private and are not in this repo. See [data/README.md](data/README.md).
+My real data and schedule are private, so they aren't in this repo. See [data/README.md](data/README.md).
 
 ## Method
 
@@ -49,14 +49,30 @@ The raw export, work schedule and daily table are private and are not in this re
 
 ## How to run
 
-TODO: add the pipeline scripts to `src/`, then list the commands here in order.
-
-To create a small, **made-up** dataset that shows the format without using private data:
+You can run everything on made-up sample data. Step 5 needs an internet connection.
 
 ```bash
 pip install -r requirements.txt
 python src/make_sample_data.py
+python src/run_pipeline.py data/sample/export.xml data/sample config/example.json
+jupyter notebook notebooks/analysis.ipynb
 ```
+
+To use your own data, copy `config/example.json` to `config/personal.json`, enter your own dates and pass your export and that file instead. Git ignores `personal.json` and everything in `data/`.
+
+Run the tests with `python -m pytest`.
+
+## What's in this repo
+
+| File | What it does |
+|---|---|
+| [`src/parse_steps.py`](src/parse_steps.py) | 1. Reads step samples from the Apple Health export |
+| [`src/build_daily.py`](src/build_daily.py) | 2. Builds daily totals in local time |
+| [`src/add_schedule.py`](src/add_schedule.py) | 3. Marks work days and counts steps during shifts |
+| [`src/build_calendar.py`](src/build_calendar.py) | 4. Adds school terms, breaks and finals |
+| [`src/fetch_weather.py`](src/fetch_weather.py) | 5. Adds daily weather |
+| [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) | Calculates the results and draws the charts |
+| [`tests/test_pipeline.py`](tests/test_pipeline.py) | Checks midnight splits, time zones and work days |
 
 ## Limits
 
@@ -69,4 +85,4 @@ python src/make_sample_data.py
 
 Created by Nick Weger for CMP SCI 3411, Introduction to Data Visualization, at the University of Missouri–St. Louis (Fall 2026).
 
-**AI assistance:** Claude (Anthropic) helped with the pipeline code, chart drafts and written text, including this README. I checked every result.
+**AI assistance:** Claude (Anthropic) helped with the pipeline code, chart drafts, tests and written text, including this README. I checked every result.

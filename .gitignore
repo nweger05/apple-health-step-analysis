@@ -1,20 +1,22 @@
-# Secrets and logins: never commit these
+# Private settings and data: never commit these
+config/personal.json
+data/*
+!data/README.md
+apple_health_export/
+export*.xml
+export*.zip
+*.gpx
+
+# Secrets and logins
 .env
 .env.*
 *.pem
 *.key
 *credentials*
 
-# Private data: never commit these
-data/raw/
-data/private/
-apple_health_export/
-export*.xml
-export*.zip
-*.gpx
-
 # Python
 __pycache__/
+.pytest_cache/
 .ipynb_checkpoints/
 .venv/
 venv/
