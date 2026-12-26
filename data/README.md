@@ -3,7 +3,7 @@
 | Folder | What goes here | On GitHub? |
 |---|---|---|
 | `raw/` | Apple Health export | No, private |
-| `private/` | Work schedule and any joined table that includes it | No, private |
+| `private/` | Work schedule and the joined daily table | No, private |
 | `sample/` | Made-up daily data from `src/make_sample_data.py` | Yes |
 
 An Apple Health export can include a birth date, other health records and workout locations, so it stays off GitHub.

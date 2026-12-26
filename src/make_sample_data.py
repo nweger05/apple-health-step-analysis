@@ -23,7 +23,7 @@ def make_sample(days: int = 60, seed: int = 42) -> pd.DataFrame:
             "date": pd.date_range("2025-01-01", periods=days, freq="D"),
             "steps": steps.clip(min=0).round().astype(int),
             "is_work_day": is_work_day,
-            "temp_mean_c": rng.normal(12, 8, days).round(1),
+            "temp_high_f": rng.normal(65, 18, days).round(1),
         }
     )
 
